@@ -1,13 +1,13 @@
 {
   "name": "RitnCoreGame",
-  "version": "0.6.11",
+  "version": "0.6.12",
   "title": "RitnCoreGame",
   "author": "Ritn",
   "description": "Coeur du système de jeu développé par Ritn.\nCore of a game system that is developed by Ritn.",
-  "factorio_version": "2.0",
+  "factorio_version": "2.1",
   "dependencies":[
     "base",
-    "RitnLib >= 0.9",
+    "RitnLib >= 0.10",
     "! space-exploration",
     "! warptorio2"
   ]

@@ -264,7 +264,8 @@ function RitnCorePlayer:setActive(value)
     if type(value) ~= "boolean" then return self end 
 
     if self.player.character then
-        self.player.character.active = value
+        -- 2.1 : LuaEntity::active n'est plus inscriptible, disabled_by_script le remplace (semantique inversee)
+        self.player.character.disabled_by_script = not value
     end
 
     return self
@@ -280,6 +281,10 @@ function RitnCorePlayer:teleport(position, surface, optDecalage, pointOrigine, c
 
     if (cancelDead == true and type(self.player.ticks_to_respawn) == 'number') then 
         self.player.ticks_to_respawn = nil
+    end
+    -- on sort explicitement de la vue distante : depuis 2.1.7, teleport() ne le fait plus implicitement
+    if self.player.controller_type == defines.controllers.remote then
+        self.player.exit_remote_view()
     end
     if position.x and position.y then 
         self.player.teleport({position.x + decalage, position.y + decalage}, surface)

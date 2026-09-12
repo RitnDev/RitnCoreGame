@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.12
+Date: 12.09.2026
+  Bugfixes:
+    - Compatibilité Factorio 2.1 : RitnCorePlayer:setActive() n'écrit plus sur LuaEntity::active,
+      supprimé en 2.1.7, mais sur LuaEntity::disabled_by_script (sémantique inversée).
+  Changes:
+    - RitnCorePlayer:teleport() sort désormais explicitement le joueur de la vue distante avant le
+      téléport : depuis 2.1.7, LuaPlayer::teleport() ne le fait plus implicitement. Corrige le cas
+      d'un joueur envoyé au lobby qui y restait en vue distante.
+    - Retrait des icon_mipmaps dans data-final-fixes.lua (surcharge spaceblock) : supprimés depuis
+      2.0, le nombre de niveaux est déduit de icon_size et des dimensions de l'image.
+---------------------------------------------------------------------------------------------------
 Version: 0.6.11
 Date: 14.07.2026
   Info:
