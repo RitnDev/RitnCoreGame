@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.13
+Date: 12.12.2026
+  Bugfixes:
+    - Rétablit le chaînage des méthodes : ajout du "return self" manquant sur
+      RitnCorePlayer:teleportLobby(), qui cassait les appels du type
+      :teleportLobby():setOrigine(...).
+    - Même correctif appliqué aux autres méthodes de classe qui l'avaient perdu :
+      RitnCorePlayer:createLobby(), RitnCorePlayer:update() et
+      RitnCoreEvent:generateLobby() retournent désormais self, comme leurs
+      homologues RitnCoreForce:update() et RitnCoreSurface:update().
+---------------------------------------------------------------------------------------------------
 Version: 0.6.12
 Date: 12.09.2026
   Bugfixes:

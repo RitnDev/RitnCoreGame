@@ -54,8 +54,10 @@ function RitnCoreEvent:generateLobby()
         self.surface.set_tiles(tab_tiles)
         --delete all entities (not character)
         for k,v in pairs(self.surface.find_entities_filtered{type = "character", invert = true, area=self.area}) do v.destroy{raise_destroy = true} end
-    
+
     end
+
+    return self
 end
 
 
